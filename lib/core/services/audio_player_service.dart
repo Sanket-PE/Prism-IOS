@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:audio_service/audio_service.dart';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import '../utils/ios_support.dart';
 import '../utils/logger.dart';
 import 'package:just_audio/just_audio.dart';
 import '../../domain/entities/song.dart';
@@ -114,6 +115,15 @@ class AudioPlayerService {
     AudioQuality quality,
   )? _deferredResolver;
   bool _completedEmittedForCurrentTrack = false;
+
+  /// True once the current source or queue has loaded. Failures before that
+  /// are returned to the caller that started the load, so reporting them on
+  /// [errorStream] as well would trigger recovery twice.
+  bool _sourceReady = false;
+  int? _lastNativeIndex;
+
+  /// just_audio's code for a load it cancelled in favour of a newer one.
+  static const int _abortedLoadCode = 10000000;
 
   /// Wires optional shared cache and deferred resolver after DI registration.
   void configureQueueResolvers({
@@ -293,6 +303,7 @@ class AudioPlayerService {
             _completedEmittedForCurrentTrack = false;
           } else if (!_isQueueMode && !_completedEmittedForCurrentTrack) {
             _completedEmittedForCurrentTrack = true;
+            unawaited(IosSupport.requestBackgroundTime());
             _completedController.add(true);
           }
         },
@@ -308,6 +319,10 @@ class AudioPlayerService {
             return;
           }
           _completedEmittedForCurrentTrack = false;
+          if (index != _lastNativeIndex) {
+            _lastNativeIndex = index;
+            unawaited(IosSupport.requestBackgroundTime());
+          }
           _currentIndexController.add(index);
           // Keep the next few tracks' stream manifests warm as playback
           // moves through the queue.
@@ -331,6 +346,7 @@ class AudioPlayerService {
                 !_player.hasNext &&
                 !_completedEmittedForCurrentTrack) {
               _completedEmittedForCurrentTrack = true;
+              unawaited(IosSupport.requestBackgroundTime());
               _completedController.add(true);
             }
           } else {
@@ -348,6 +364,19 @@ class AudioPlayerService {
         onError: (e) => _handleNativeError('playbackEventStream', e),
       ),
     );
+
+    // just_audio 0.10 reports load and decode failures here, not through
+    // playbackEventStream. On iOS, a queued song that fails to load leaves the
+    // player idle with no other signal, so playback would stop for good.
+    if (IosSupport.isIos) {
+      _subscriptions.add(
+        _player.errorStream.listen((error) {
+          if (!_sourceReady || error.code == _abortedLoadCode) return;
+          unawaited(IosSupport.requestBackgroundTime());
+          _handleNativeError('errorStream', error);
+        }),
+      );
+    }
   }
 
   /// Set and prepare audio from URL or YouTube video ID
@@ -376,6 +405,7 @@ class AudioPlayerService {
     // so late recommendations or Add-to-Queue actions can append seamlessly via
     // addAudioSources without nesting ConcatenatingAudioSource. Clear prior state.
     _isQueueMode = false;
+    _sourceReady = false;
     _queueSources.clear();
 
     final sanitizedHeaders = _prepareHeaders(headers);
@@ -415,6 +445,7 @@ class AudioPlayerService {
           'AudioPlayerService: $label source ready, duration: ${_player.duration}',
         );
       }
+      _sourceReady = true;
       return loadedDuration ?? _player.duration ?? mediaDuration;
     }
 
@@ -1062,6 +1093,7 @@ class AudioPlayerService {
     try {
       logDebug('AudioPlayerService: Loading queue with ${songs.length} songs, starting at index $initialIndex');
 
+      _sourceReady = false;
       _queueSources.clear();
       // Warm upcoming tracks only once the current one is ready (below).
       _queuePrewarmLookahead = 0;
@@ -1106,6 +1138,7 @@ class AudioPlayerService {
         return null;
       }
 
+      _sourceReady = true;
       logDebug('AudioPlayerService: ✓ Queue loaded successfully, duration: ${_player.duration}');
       // The current track is ready, so the network is free to warm the stream
       // manifests of the tracks that follow it.

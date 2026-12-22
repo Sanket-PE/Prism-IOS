@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show debugPrintSynchronously;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:just_audio/just_audio.dart';
@@ -35,20 +34,18 @@ Uint8List _silentWav(int seconds) {
 }
 
 /// Stands in for a YouTube song: served through just_audio's local proxy, and
-/// slow or broken in the ways a real stream lookup can be.
+/// slow in the way a real stream lookup can be.
 class _LazySource extends StreamAudioSource {
-  _LazySource(this.bytes, {this.delay = Duration.zero, this.fails = false});
+  _LazySource(this.bytes, {this.delay = Duration.zero});
 
   final Uint8List bytes;
   final Duration delay;
-  final bool fails;
   int requests = 0;
 
   @override
   Future<StreamAudioResponse> request([int? start, int? end]) async {
     requests++;
     if (requests == 1) await Future<void>.delayed(delay);
-    if (fails) throw Exception('stream lookup failed');
     final from = start ?? 0;
     final to = end ?? bytes.length;
     return StreamAudioResponse(
@@ -120,33 +117,42 @@ void main() {
       final loading = service.setUrl(first, title: 'a');
       final adding = service.appendToQueue([_entry('b', second)]);
       await Future.wait<Object?>([loading, adding]);
-      debugPrintSynchronously('PROBE native=${service.queueMediaIds}');
       unawaited(service.play());
       expect(await _waitFor(() => service.currentIndex == 1), isTrue);
       expect(await _waitFor(() => service.position.inSeconds >= 1), isTrue);
+    });
+
+    testWidgets('reports a broken next song so playback can move on',
+        (tester) async {
+      final errors = <String>[];
+      final sub = service.errorStream.listen(errors.add);
+      addTearDown(sub.cancel);
+      final queue = [
+        _entry('a', first),
+        _entry('broken', 'https://127.0.0.1:9/broken.m4a'),
+        _entry('b', second),
+      ];
+      await service.loadQueue(queue);
+      unawaited(service.play());
+      expect(
+        await _waitFor(() => errors.isNotEmpty),
+        isTrue,
+        reason: 'playback stopped with no error to recover from',
+      );
+
+      // What the player bloc does next: skip to the song after it.
+      await service.loadQueue(queue, initialIndex: 2);
+      unawaited(service.play());
+      expect(await _waitFor(() => service.position.inSeconds >= 1), isTrue);
+      expect(service.currentIndex, 2);
+      expect(errors, hasLength(1));
     });
   });
 
   group('streamed songs', () {
     late AudioPlayer player;
-    final errors = <Object>[];
-    late StreamSubscription<PlaybackEvent> events;
-    setUp(() {
-      errors.clear();
-      player = AudioPlayer(handleInterruptions: false);
-      events = player.playbackEventStream
-          .listen((_) {}, onError: (Object e) => errors.add(e));
-    });
-    tearDown(() async {
-      await events.cancel();
-      await player.dispose();
-    });
-
-    void report(String name) => debugPrintSynchronously(
-          'PROBE $name index=${player.currentIndex} '
-          'state=${player.processingState} playing=${player.playing} '
-          'position=${player.position} errors=$errors',
-        );
+    setUp(() => player = AudioPlayer(handleInterruptions: false));
+    tearDown(() => player.dispose());
 
     testWidgets('waits for a slow next song and then plays it', (tester) async {
       final next = _LazySource(_silentWav(4), delay: const Duration(seconds: 9));
@@ -157,28 +163,7 @@ void main() {
         () => player.currentIndex == 1 && player.position.inSeconds >= 1,
         seconds: 30,
       );
-      report('slow requests=${next.requests}');
       expect(played, isTrue);
-    });
-
-    testWidgets('reports a broken next song instead of stopping silently',
-        (tester) async {
-      final broken = _LazySource(_silentWav(4), fails: true);
-      await player.setAudioSources([_LazySource(_silentWav(4))]);
-      unawaited(player.play());
-      await player.addAudioSources([broken, _LazySource(_silentWav(4))]);
-      await _waitFor(
-        () =>
-            errors.isNotEmpty ||
-            (player.currentIndex == 2 && player.position.inSeconds >= 1),
-        seconds: 30,
-      );
-      report('broken requests=${broken.requests}');
-      expect(
-        errors.isNotEmpty || player.currentIndex == 2,
-        isTrue,
-        reason: 'playback stopped with no error to recover from',
-      );
     });
   });
 }

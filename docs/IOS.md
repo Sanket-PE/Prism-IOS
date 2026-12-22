@@ -27,10 +27,13 @@ The rules live in `lib/core/utils/ios_support.dart`.
 | Audio format | AAC only. The iOS player cannot open WebM/Opus. |
 | Downloads | Stored in the app's folder, visible in the Files app. Saved paths are repaired when iOS moves the app after an update. |
 | Local proxy | Plain HTTP is allowed only on the device itself and the local network, because `just_audio` streams through `127.0.0.1`. Internet traffic must still use HTTPS. |
+| Next song | A queued song that fails to load is retried or skipped at once, and iOS is asked for up to 25 seconds to do it in the background. |
 | Lock screen | Next and previous track. The 10-second skips are off because iOS would show them instead. |
 | Hidden | Equalizer, network speaker casting, APK updates, custom download folder, shared-storage backup. |
 
-Not included: home screen widget, Apple Watch app.
+Not included: home screen widget, Apple Watch app, CarPlay browsing. CarPlay shows only the
+Now Playing screen: browsing needs a paid Apple developer account and Apple's approval
+(`com.apple.developer.carplay-audio`).
 
 ## Check on a real iPhone
 

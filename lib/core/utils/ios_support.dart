@@ -1,6 +1,7 @@
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
@@ -32,6 +33,24 @@ class IosSupport {
   /// Display label for YouTube audio on this platform.
   static String get youtubeQualityLabel =>
       isIos ? 'YouTube · 128 kbps AAC' : 'YouTube · 160 kbps Opus';
+
+  static const MethodChannel _backgroundTime =
+      MethodChannel('com.prismmusic/background_time');
+
+  /// Asks iOS to keep the app running for a short while without sound.
+  ///
+  /// iOS suspends a background audio app within seconds of it going silent,
+  /// which is too soon to look up the next song or replace one that failed.
+  static Future<void> requestBackgroundTime() async {
+    if (!isIos) return;
+    try {
+      await _backgroundTime.invokeMethod<void>('request');
+    } on PlatformException catch (e) {
+      logError('IosSupport: background time refused', e);
+    } on MissingPluginException {
+      // Running without the native app shell, as in unit tests.
+    }
+  }
 
   static final RegExp _containerRoot = RegExp(
     r'^(?:file://)?(/.*?/Containers/Data/Application/[0-9A-Fa-f-]{36})(?=/|$)',

@@ -5,6 +5,8 @@ import UIKit
 @objc class AppDelegate: FlutterAppDelegate {
   private var deepLinkChannel: FlutterMethodChannel?
   private var initialLink: String?
+  private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
+  private var backgroundTaskTimer: Timer?
 
   override func application(
     _ application: UIApplication,
@@ -30,9 +32,45 @@ import UIKit
         }
       }
       deepLinkChannel = channel
+
+      FlutterMethodChannel(
+        name: "com.prismmusic/background_time",
+        binaryMessenger: controller.binaryMessenger
+      ).setMethodCallHandler { [weak self] call, result in
+        if call.method == "request" {
+          self?.requestBackgroundTime()
+          result(nil)
+        } else {
+          result(FlutterMethodNotImplemented)
+        }
+      }
     }
 
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
+  }
+
+  /// Holds off suspension between songs. Released after 25 seconds, before
+  /// iOS's own limit of about 30, or earlier if iOS asks for it back.
+  private func requestBackgroundTime() {
+    let previousTask = backgroundTask
+    backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "Next song") { [weak self] in
+      self?.endBackgroundTime()
+    }
+    if previousTask != .invalid {
+      UIApplication.shared.endBackgroundTask(previousTask)
+    }
+    backgroundTaskTimer?.invalidate()
+    backgroundTaskTimer = Timer.scheduledTimer(withTimeInterval: 25, repeats: false) { [weak self] _ in
+      self?.endBackgroundTime()
+    }
+  }
+
+  private func endBackgroundTime() {
+    backgroundTaskTimer?.invalidate()
+    backgroundTaskTimer = nil
+    guard backgroundTask != .invalid else { return }
+    UIApplication.shared.endBackgroundTask(backgroundTask)
+    backgroundTask = .invalid
   }
 
   override func application(
