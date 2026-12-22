@@ -26,7 +26,7 @@ The rules live in `lib/core/utils/ios_support.dart`.
 |---|---|
 | Audio format | AAC only. The iOS player cannot open WebM/Opus. |
 | Downloads | Stored in the app's folder, visible in the Files app. Saved paths are repaired when iOS moves the app after an update. |
-| Local proxy | `NSAllowsArbitraryLoads` is on because `just_audio` streams through a local HTTP address. |
+| Local proxy | Plain HTTP is allowed only on the device itself and the local network, because `just_audio` streams through `127.0.0.1`. Internet traffic must still use HTTPS. |
 | Lock screen | Next and previous track. The 10-second skips are off because iOS would show them instead. |
 | Hidden | Equalizer, network speaker casting, APK updates, custom download folder, shared-storage backup. |
 
