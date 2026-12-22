@@ -80,6 +80,8 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
       - name: Play audio through the local proxy
         run: flutter test integration_test/ios_local_proxy_test.dart -d "$UDID"
+      - name: Continue to the next song
+        run: flutter test integration_test/ios_auto_next_test.dart -d "$UDID"
       - name: Launch the app and take a screenshot
         run: |
           flutter build ios --simulator --debug
