@@ -4,6 +4,7 @@ import 'package:youtube_explode_dart/youtube_explode_dart.dart' as yt;
 import '../../../../core/services/instance_health_service.dart';
 import '../../../../core/services/stream_cache_service.dart';
 import '../../../../core/services/youtube_manifest_resolver.dart';
+import '../../../../core/utils/ios_support.dart';
 import '../../../../core/utils/link_validation.dart';
 import '../../../../core/utils/logger.dart';
 import '../../../../domain/entities/playlist.dart';
@@ -202,6 +203,7 @@ class YouTubeMusicDataSourceImpl implements YouTubeMusicDataSource {
       // wastes bandwidth and is more likely to be blocked by YouTube.
       final audioStreams = manifest.audioOnly
           .where((s) => isSafePublicHttpsUrl(s.url.toString()))
+          .where((s) => IosSupport.canPlay(s.container.name))
           .toList()
         ..sort(
           (a, b) => b.bitrate.bitsPerSecond.compareTo(a.bitrate.bitsPerSecond),
@@ -257,6 +259,7 @@ class YouTubeMusicDataSourceImpl implements YouTubeMusicDataSource {
 
           final audioStreams = manifest.audioOnly
               .where((s) => isSafePublicHttpsUrl(s.url.toString()))
+              .where((s) => IosSupport.canPlay(s.container.name))
               .toList()
             ..sort(
               (a, b) =>
@@ -317,6 +320,7 @@ class YouTubeMusicDataSourceImpl implements YouTubeMusicDataSource {
 
     return manifest.audioOnly
         .where((s) => isSafePublicHttpsUrl(s.url.toString()))
+        .where((s) => IosSupport.canPlay(s.container.name))
         .map(
           (s) => domain.StreamInfo(
             url: s.url.toString(),

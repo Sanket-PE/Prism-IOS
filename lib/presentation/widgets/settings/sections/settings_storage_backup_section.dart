@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../../../../core/services/local_backup_service.dart';
 import '../../../../core/services/settings_service.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/utils/ios_support.dart';
 import '../../../../domain/entities/song.dart';
 import '../../../pages/downloads_page.dart';
 import '../../../theme/prism_theme.dart';
@@ -113,19 +114,20 @@ class SettingsStorageSection extends StatelessWidget {
             onChanged: onChanged,
           ),
         ),
-        SettingRow(
-          leading: const Icon(Icons.folder_outlined),
-          title: 'Download Folder',
-          subtitle: settingsService.downloadFolderPath ?? 'Default',
-          trailing: const Icon(
-            Icons.chevron_right_rounded,
-            size: PrismIconSize.md,
+        if (!IosSupport.isIos)
+          SettingRow(
+            leading: const Icon(Icons.folder_outlined),
+            title: 'Download Folder',
+            subtitle: settingsService.downloadFolderPath ?? 'Default',
+            trailing: const Icon(
+              Icons.chevron_right_rounded,
+              size: PrismIconSize.md,
+            ),
+            onTap: () => SettingsDialogs.showDownloadFolderDialog(
+              context,
+              settingsService,
+            ),
           ),
-          onTap: () => SettingsDialogs.showDownloadFolderDialog(
-            context,
-            settingsService,
-          ),
-        ),
         SettingRow(
           leading: const Icon(Icons.favorite_outline_rounded),
           title: 'Auto-Download Liked Songs',
@@ -276,22 +278,23 @@ class SettingsBackupPrivacySection extends StatelessWidget {
             },
           ),
         ),
-        SettingRow(
-          leading: const Icon(Icons.folder_shared_outlined),
-          title: 'Keep a copy in shared storage',
-          subtitle: sharedBackupEnabled
-              ? 'Extra copy in Downloads survives an uninstall — but other '
-                  'apps with storage access can read it'
-              : 'Off — backups stay private to the app',
-          trailing: Switch.adaptive(
-            value: sharedBackupEnabled,
-            onChanged: (value) async {
-              await settingsService.setSharedBackupEnabled(value);
-              onSharedBackupChanged(value);
-              if (value) await LocalBackupService.instance.backup();
-            },
+        if (!IosSupport.isIos)
+          SettingRow(
+            leading: const Icon(Icons.folder_shared_outlined),
+            title: 'Keep a copy in shared storage',
+            subtitle: sharedBackupEnabled
+                ? 'Extra copy in Downloads survives an uninstall — but other '
+                    'apps with storage access can read it'
+                : 'Off — backups stay private to the app',
+            trailing: Switch.adaptive(
+              value: sharedBackupEnabled,
+              onChanged: (value) async {
+                await settingsService.setSharedBackupEnabled(value);
+                onSharedBackupChanged(value);
+                if (value) await LocalBackupService.instance.backup();
+              },
+            ),
           ),
-        ),
         SettingRow(
           leading: const Icon(Icons.info_outline_rounded),
           title: 'Backup Status',
@@ -440,21 +443,22 @@ class SettingsAboutSection extends StatelessWidget {
             showPrismToast(context, 'Version copied to clipboard');
           },
         ),
-        SettingRow(
-          leading: const Icon(Icons.system_update_rounded),
-          title: 'Check for Updates',
-          subtitle: isCheckingUpdate
-              ? 'Checking GitHub for updates...'
-              : 'Check if a newer version is available',
-          trailing: isCheckingUpdate
-              ? const SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(strokeWidth: 2),
-                )
-              : const Icon(Icons.refresh_rounded, size: PrismIconSize.md),
-          onTap: isCheckingUpdate ? null : onCheckForUpdates,
-        ),
+        if (!IosSupport.isIos)
+          SettingRow(
+            leading: const Icon(Icons.system_update_rounded),
+            title: 'Check for Updates',
+            subtitle: isCheckingUpdate
+                ? 'Checking GitHub for updates...'
+                : 'Check if a newer version is available',
+            trailing: isCheckingUpdate
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.refresh_rounded, size: PrismIconSize.md),
+            onTap: isCheckingUpdate ? null : onCheckForUpdates,
+          ),
         SettingRow(
           leading: const Icon(Icons.code_rounded),
           title: 'Source Code',

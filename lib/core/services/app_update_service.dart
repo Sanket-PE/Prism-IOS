@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../utils/ios_support.dart';
 import '../utils/logger.dart';
 import 'settings_service.dart';
 
@@ -201,6 +202,8 @@ class AppUpdateService {
     PackageInfo? overridePackageInfo,
     String? overrideDeviceAbi,
   }) async {
+    // Releases carry no iOS build, and iOS apps cannot install one themselves.
+    if (IosSupport.isIos) return null;
     if (!force) {
       if (_cachedInfo != null &&
           _lastCheckTime != null &&

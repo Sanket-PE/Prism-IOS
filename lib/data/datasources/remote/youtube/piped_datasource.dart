@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../../../domain/entities/stream_info.dart';
 import '../../../../domain/entities/song.dart';
 import '../../../../core/services/instance_health_service.dart';
+import '../../../../core/utils/ios_support.dart';
 
 /// Legacy compatibility wrapper delegating to [InstanceHealthService].
 class PipedInstances {
@@ -112,7 +113,9 @@ class PipedDataSource {
           _healthService.recordSuccess(instance, stopwatch.elapsed);
           
           // Get audio streams from Piped response
-          final audioStreams = data['audioStreams'] as List?;
+          final audioStreams = (data['audioStreams'] as List?)
+              ?.where((s) => s is! Map || IosSupport.canPlay(s['mimeType']?.toString()))
+              .toList();
           
           if (audioStreams != null && audioStreams.isNotEmpty) {
             debugPrint('PipedDataSource: Found ${audioStreams.length} streams on $instance');

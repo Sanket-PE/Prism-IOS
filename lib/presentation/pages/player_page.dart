@@ -10,6 +10,7 @@ import 'package:prism_music/core/utils/palette_generator.dart';
 import '../../core/services/settings_service.dart';
 import '../../core/services/visualizer_service.dart';
 import '../../core/services/cast_service.dart';
+import '../../core/utils/ios_support.dart';
 import '../../domain/entities/song.dart';
 import '../blocs/player/player_bloc.dart';
 import '../blocs/player/player_event.dart';
@@ -557,32 +558,36 @@ class _PlayerPageState extends State<PlayerPage> {
                   : null,
             ),
           ),
-          StreamBuilder<CastState>(
-            stream: CastService.instance.stateStream,
-            initialData: CastService.instance.state,
-            builder: (context, _) {
-              final isCasting = CastService.instance.isCasting;
-              return IconButton(
-                visualDensity: density,
-                onPressed: () => showCastDevicePickerDialog(context),
-                tooltip: isCasting
-                    ? 'Casting to ${CastService.instance.currentDevice?.name}'
-                    : 'Cast audio to speaker',
-                icon: Icon(
-                  isCasting
-                      ? Icons.cast_connected_rounded
-                      : Icons.cast_rounded,
-                  color: isCasting ? accent : null,
-                ),
-              );
-            },
-          ),
-          IconButton(
-            visualDensity: density,
-            onPressed: () => showPlayerEqualizerSheet(context),
-            tooltip: 'Equalizer',
-            icon: const Icon(Icons.equalizer_rounded),
-          ),
+          // Speaker discovery uses multicast, which iOS only allows with an
+          // entitlement Apple grants on request. AirPlay covers this instead.
+          if (!IosSupport.isIos)
+            StreamBuilder<CastState>(
+              stream: CastService.instance.stateStream,
+              initialData: CastService.instance.state,
+              builder: (context, _) {
+                final isCasting = CastService.instance.isCasting;
+                return IconButton(
+                  visualDensity: density,
+                  onPressed: () => showCastDevicePickerDialog(context),
+                  tooltip: isCasting
+                      ? 'Casting to ${CastService.instance.currentDevice?.name}'
+                      : 'Cast audio to speaker',
+                  icon: Icon(
+                    isCasting
+                        ? Icons.cast_connected_rounded
+                        : Icons.cast_rounded,
+                    color: isCasting ? accent : null,
+                  ),
+                );
+              },
+            ),
+          if (!IosSupport.isIos)
+            IconButton(
+              visualDensity: density,
+              onPressed: () => showPlayerEqualizerSheet(context),
+              tooltip: 'Equalizer',
+              icon: const Icon(Icons.equalizer_rounded),
+            ),
           IconButton(
             visualDensity: density,
             onPressed: () => showPlayerOptionsMenu(context, song),

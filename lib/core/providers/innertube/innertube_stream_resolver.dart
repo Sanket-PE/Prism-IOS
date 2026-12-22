@@ -3,6 +3,7 @@ import '../../../domain/entities/song.dart';
 import '../../../domain/entities/stream_info.dart';
 import '../../error/exceptions.dart';
 import '../../services/stream_cache_service.dart';
+import '../../utils/ios_support.dart';
 import '../../utils/logger.dart';
 import '../audio_stream_resolver.dart';
 import 'innertube_client.dart';
@@ -66,11 +67,14 @@ class InnerTubeStreamResolver implements AudioStreamResolver {
       }
 
       try {
-        final formats = await _client.fetchAudioFormats(
+        final fetched = await _client.fetchAudioFormats(
           videoId,
           context: ctx,
           timeout: _perContextTimeout,
         );
+        final formats = fetched
+            .where((f) => IosSupport.canPlay(f.mimeType))
+            .toList();
         if (formats.isNotEmpty) {
           final selected = _selectFormatForQuality(formats, preferredQuality);
 

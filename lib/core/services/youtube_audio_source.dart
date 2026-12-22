@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:just_audio/just_audio.dart';
 import 'package:youtube_explode_dart/youtube_explode_dart.dart';
 import 'package:http/http.dart' as http;
+import '../utils/ios_support.dart';
 import '../utils/link_validation.dart';
 import '../utils/logger.dart';
 import 'stream_cache_service.dart';
@@ -513,6 +514,7 @@ class YouTubeAudioSource extends StreamAudioSource {
           );
           final supportedStreams = manifest.audioOnly
               .where((s) => isSafePublicHttpsUrl(s.url.toString()))
+              .where((s) => IosSupport.canPlay(s.container.name))
               .toList()
             ..sort(
               (a, b) => b.bitrate.bitsPerSecond.compareTo(a.bitrate.bitsPerSecond),
@@ -663,6 +665,7 @@ class YouTubeAudioSource extends StreamAudioSource {
         );
         final supportedStreams = manifest.audioOnly
             .where((s) => isSafePublicHttpsUrl(s.url.toString()))
+            .where((s) => IosSupport.canPlay(s.container.name))
             .toList()
           ..sort(
             (a, b) => b.bitrate.bitsPerSecond.compareTo(a.bitrate.bitsPerSecond),

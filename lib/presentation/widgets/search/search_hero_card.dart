@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../core/utils/ios_support.dart';
 import '../../../domain/entities/search_results_bundle.dart';
 import '../../../domain/entities/song.dart';
 import '../../blocs/player/player_bloc.dart';
@@ -33,7 +34,7 @@ class SearchHeroCard extends StatelessWidget {
     }
     if (song.source == MusicSource.youtube ||
         song.source == MusicSource.youtubeMusic) {
-      return 'YouTube · 160 kbps Opus';
+      return IosSupport.youtubeQualityLabel;
     }
     if (song.streamProvenance != null && song.streamProvenance!.isNotEmpty) {
       return song.streamProvenance;

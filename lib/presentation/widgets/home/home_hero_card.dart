@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 
+import '../../../core/utils/ios_support.dart';
 import '../../../domain/entities/song.dart';
 import '../../theme/prism_theme.dart';
 
@@ -27,7 +28,7 @@ class HomeHeroCard extends StatelessWidget {
         return 'JioSaavn · 320 kbps AAC';
       case MusicSource.youtube:
       case MusicSource.youtubeMusic:
-        return 'YouTube · 160 kbps Opus';
+        return IosSupport.youtubeQualityLabel;
       case MusicSource.spotify:
         return 'Spotify · Matched';
       case MusicSource.appleMusic:

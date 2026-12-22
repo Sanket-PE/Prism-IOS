@@ -6,6 +6,7 @@ import '../../domain/entities/playlist.dart';
 import '../../domain/entities/song.dart';
 import '../../domain/repositories/library_repository.dart';
 import '../di/injection.dart';
+import '../utils/ios_support.dart';
 import '../utils/logger.dart';
 import 'download_service.dart';
 import 'local_audio_service.dart';
@@ -122,8 +123,10 @@ class PrismAudioHandler extends BaseAudioHandler with SeekHandler {
         if (playing) MediaControl.pause else MediaControl.play,
         if (coordinator.canSkipNext) MediaControl.skipToNext,
         favControl,
-        MediaControl.fastForward,
-        MediaControl.rewind,
+        // iOS shows skip-interval buttons in place of next/previous track when
+        // both are enabled, so only offer them elsewhere.
+        if (!IosSupport.isIos) MediaControl.fastForward,
+        if (!IosSupport.isIos) MediaControl.rewind,
         MediaControl.stop,
       ];
 
@@ -144,12 +147,12 @@ class PrismAudioHandler extends BaseAudioHandler with SeekHandler {
       playbackState.add(
         playbackState.value.copyWith(
           controls: controls,
-          systemActions: const {
+          systemActions: {
             MediaAction.seek,
             MediaAction.seekForward,
             MediaAction.seekBackward,
-            MediaAction.fastForward,
-            MediaAction.rewind,
+            if (!IosSupport.isIos) MediaAction.fastForward,
+            if (!IosSupport.isIos) MediaAction.rewind,
             MediaAction.setRepeatMode,
             MediaAction.setShuffleMode,
             MediaAction.custom,

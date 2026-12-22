@@ -10,6 +10,7 @@ import '../../../../core/services/audio_player_service.dart';
 import '../../../../core/services/permission_service.dart';
 import '../../../../core/services/queue_persistence_service.dart';
 import '../../../../core/services/settings_service.dart';
+import '../../../../core/utils/ios_support.dart';
 import '../../../blocs/player/player_bloc.dart';
 import '../../../blocs/player/player_event.dart';
 import '../../../blocs/player/player_state.dart';
@@ -63,24 +64,25 @@ class SettingsAudioSection extends StatelessWidget {
             );
           },
         ),
-        SettingRow(
-          leading: const Icon(Icons.tune_rounded),
-          title: 'Equalizer',
-          subtitle: 'Customize audio output',
-          trailing: const Icon(
-            Icons.chevron_right_rounded,
-            size: PrismIconSize.md,
+        if (!IosSupport.isIos)
+          SettingRow(
+            leading: const Icon(Icons.tune_rounded),
+            title: 'Equalizer',
+            subtitle: 'Customize audio output',
+            trailing: const Icon(
+              Icons.chevron_right_rounded,
+              size: PrismIconSize.md,
+            ),
+            onTap: () {
+              showModalBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                builder: (context) => EqualizerBottomSheet(
+                  equalizerService: getIt<AudioPlayerService>().equalizer,
+                ),
+              );
+            },
           ),
-          onTap: () {
-            showModalBottomSheet<void>(
-              context: context,
-              isScrollControlled: true,
-              builder: (context) => EqualizerBottomSheet(
-                equalizerService: getIt<AudioPlayerService>().equalizer,
-              ),
-            );
-          },
-        ),
         SettingRow(
           leading: const Icon(Icons.volume_up_rounded),
           title: 'Audio Normalization',

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import '../../../../domain/entities/stream_info.dart';
 import '../../../../domain/entities/song.dart';
 import '../../../../core/services/instance_health_service.dart';
+import '../../../../core/utils/ios_support.dart';
 
 /// Legacy compatibility wrapper delegating to [InstanceHealthService].
 class InvidiousInstances {
@@ -119,7 +120,9 @@ class InvidiousDataSource {
             // Find audio-only streams
             final audioStreams = adaptiveFormats.where((format) {
               final type = format['type'] as String?;
-              return type != null && type.startsWith('audio/');
+              return type != null &&
+                  type.startsWith('audio/') &&
+                  IosSupport.canPlay(type);
             }).toList();
             
             if (audioStreams.isNotEmpty) {

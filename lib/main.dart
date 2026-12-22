@@ -28,6 +28,7 @@ import 'core/services/wear_os_service.dart';
 import 'core/services/desktop_window_service.dart';
 import 'core/services/desktop_media_controls_service.dart';
 import 'core/services/desktop_shortcuts_service.dart';
+import 'core/utils/ios_support.dart';
 import 'core/utils/logger.dart';
 import 'core/utils/pii_sanitizer.dart';
 import 'presentation/blocs/player/player.dart';
@@ -85,6 +86,7 @@ void main() async {
   try {
     // Initialize Hive FIRST, before any services that depend on it
     await Hive.initFlutter();
+    await IosSupport.prepareStorage();
 
     // Settings & crash reporting must be ready BEFORE DI / first frame
     await Future.wait([
