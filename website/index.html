@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prism Music — All your music. One app. No account.</title>
+  <meta name="description" content="Prism Music is a free, privacy-first, open-source music streaming app for Android. Stream songs, podcasts, and music videos from YouTube Music and JioSaavn with line-synced lyrics, gapless playback, native equalizer, deep links, and offline downloads." />
+  <meta name="theme-color" content="#07090e" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8f7f4" media="(prefers-color-scheme: light)" />
+  <link rel="canonical" href="https://jeswanth-009.github.io/Prism-Music/" />
+
+  <meta property="og:title" content="Prism Music — All your music. One app. No account." />
+  <meta property="og:description" content="Free, open-source music streaming for Android. Line-synced lyrics, podcasts, music videos, gapless playback, deep links, smart radio recommendations, and a native equalizer." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jeswanth-009.github.io/Prism-Music/" />
+  <meta property="og:site_name" content="Prism Music" />
+  <meta property="og:image" content="https://jeswanth-009.github.io/Prism-Music/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Prism Music — All your music. One app. No account." />
+  <meta name="twitter:description" content="Free, open-source music streaming for Android. Songs, podcasts, and music videos. No account required." />
+  <meta name="twitter:image" content="https://jeswanth-009.github.io/Prism-Music/assets/og-card.png" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com; font-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none';" />
+
+  <link rel="icon" type="image/png" href="assets/logo-dark.png" />
+  <link rel="apple-touch-icon" href="assets/logo-dark.png" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Prism Music",
+    "operatingSystem": "Android 7.0+",
+    "applicationCategory": "MusicApplication",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "license": "https://opensource.org/licenses/MIT",
+    "url": "https://jeswanth-009.github.io/Prism-Music/",
+    "author": { "@type": "Organization", "name": "Prism Music Contributors" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is Prism Music truly free? Is there any subscription or catch?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It is 100% free and open source under the MIT License. There are no subscriptions, in-app purchases, advertisements, or tracking SDKs." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I open music links from other apps in Prism Music?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Prism Music handles prism:// deep links and YouTube Music song, playlist, and search URLs natively, routing you straight to the right song or playlist with automatic playback. You can also share any music link into Prism from other apps." }
+      },
+      {
+        "@type": "Question",
+        "name": "Does Prism Music support podcasts and music videos?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. The built-in podcast hub discovers shows, parses RSS feeds, and streams episodes like music. Songs with an available video stream show a one-tap video toggle with selectable stream resolution." }
+      },
+      {
+        "@type": "Question",
+        "name": "Where are my downloads and playlists saved?",
+        "acceptedAnswer": { "@type": "Answer", "text": "All downloaded songs, playlists, and listening statistics are stored locally on your device in app-private storage. You can also export portable JSON backups from the Settings menu at any time." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I import my playlists from Spotify, YouTube, or Apple Music?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Paste a public playlist URL into Library → Import and Prism Music resolves the tracks automatically, with ISRC matching for Apple Music and exponential backoff for rate limits." }
+      },
+      {
+        "@type": "Question",
+        "name": "What happens when a crash occurs — is anything sent home?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Crash diagnostics are written to a local log file on your device first, and nothing leaves your phone unless you explicitly opt in by configuring a Sentry DSN in Settings. There is no bundled analytics SDK and no default telemetry." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ── Navigation ─────────────────────────────────────────────── -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo themable" src="assets/logo-dark.png" alt="" width="34" height="34" />
+        <span class="brand-name">Prism&nbsp;Music</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#how">How it works</a>
+        <a href="#download">Download</a>
+        <a href="#open-source">Releases</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/Jeswanth-009/Prism-Music/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Jeswanth-009/Prism-Music" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-primary btn-sm nav-mobile-cta" href="#download" data-download-link>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+          Download Latest APK
+        </a>
+      </nav>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-desktop-cta" href="#download" data-download-link>Download APK</a>
+        <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <noscript>
+    <div class="noscript-banner">
+      <div class="container noscript-container">
+        <strong>JavaScript is disabled:</strong> Interactive audio synthesizer, equalizer presets, deep-link router, and live GitHub feed are paused.
+        You can still download the latest APK directly from <a href="https://github.com/Jeswanth-009/Prism-Music/releases/latest">GitHub Releases</a>.
+      </div>
+    </div>
+  </noscript>
+
+  <main id="main">
+
+  <!-- ── Hero ───────────────────────────────────────────────────── -->
+  <section class="hero">
+    <svg class="hero-beam" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="rayA" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#fb8a5a"/><stop offset="1" stop-color="#fb8a5a"/>
+        </linearGradient>
+        <linearGradient id="rayB" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#a3d977"/><stop offset="1" stop-color="#a3d977"/>
+        </linearGradient>
+        <linearGradient id="rayC" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#35d0b4"/><stop offset="1" stop-color="#35d0b4"/>
+        </linearGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="8"/>
+        </filter>
+      </defs>
+      <polygon points="640,290 690,370 590,370" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.4"/>
+      <line x1="470" y1="330" x2="640" y2="330" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+      <g class="beam-rays">
+        <line x1="660" y1="330" x2="1460" y2="100" stroke="url(#rayA)" stroke-width="2" opacity="0.55"/>
+        <line x1="660" y1="330" x2="1460" y2="360" stroke="url(#rayB)" stroke-width="2" opacity="0.6"/>
+        <line x1="660" y1="330" x2="1460" y2="650" stroke="url(#rayC)" stroke-width="2" opacity="0.5"/>
+      </g>
+    </svg>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-pill mono">Free &amp; Open Source · Android 7.0+</p>
+        <h1>All your music.<br /><span class="grad-text">One app. No account.</span></h1>
+        <p class="hero-sub">
+          Stream millions of songs, podcasts, and music videos from YouTube Music &amp; JioSaavn with
+          line-synced lyrics, gapless playback, deep links, a native equalizer, and offline downloads.
+          No sign-up. No ads. No telemetry.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#download" data-download-link>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+            Download Latest APK
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#features">
+            Explore Features ↓
+          </a>
+        </div>
+        <div class="hero-meta">
+          <p class="hero-version mono">
+            <span class="version-dot" aria-hidden="true"></span>
+            <span class="mono-dim">release</span> <strong id="versionLabel">alpha-v0.2.85</strong> <span class="mono-dim" id="buildLabel"></span>
+          </p>
+          <div class="hero-chips mono" id="heroChips" hidden>
+            <a class="chip" href="https://github.com/Jeswanth-009/Prism-Music/stargazers" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+              <span id="starsVal">—</span> stars
+            </a>
+            <a class="chip chip-new" href="#features">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>
+              New: Deep Links &amp; Podcasts
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Phone & Live Interactive Web Audio Player Widget -->
+      <div class="hero-player-stage">
+        <div class="hero-phone-wrap">
+          <div class="phone">
+            <div class="phone-screen">
+              <img class="phone-shot" src="assets/shot-player.jpg" width="720" height="1600" alt="Prism Music full player screen" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Floating Live Player Bar -->
+        <div class="live-player-widget" id="livePlayerWidget">
+          <div class="widget-header">
+            <span class="live-badge mono">Interactive Demo</span>
+            <span class="bitrate-badge mono">160 kbps · OPUS</span>
+          </div>
+          <div class="widget-song">
+            <div class="widget-art" id="widgetArt">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/></svg>
+            </div>
+            <div class="widget-info">
+              <div class="widget-title">Spectrum Reverie</div>
+              <div class="widget-artist">Prism Sound System</div>
+            </div>
+            <button class="widget-play-btn" id="livePlayBtn" type="button" aria-label="Play or pause audio demo">
+              <svg id="playIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              <svg id="pauseIcon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:none;"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+            </button>
+          </div>
+
+          <!-- Real-time Animated Wave Visualizer -->
+          <div class="widget-visualizer" id="widgetVisualizer"></div>
+
+          <!-- Interactive Scrubber -->
+          <div class="widget-scrubber-wrap">
+            <div class="widget-scrubber" id="widgetScrubber">
+              <div class="widget-progress" id="widgetProgress"></div>
+            </div>
+            <div class="widget-times mono">
+              <span id="currentTimeLabel">0:00</span>
+              <span>1:28</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Ticker ─────────────────────────────────────────────────── -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track mono">
+      <span>Zero Accounts</span><i>◆</i><span>Deep Links &amp; QR Sharing</span><i>◆</i><span>Podcasts &amp; Music Videos</span><i>◆</i><span>Gapless Playback</span><i>◆</i><span>Party Mode</span><i>◆</i><span>Android Auto &amp; Home Widget</span><i>◆</i><span>Bedtime Fade</span><i>◆</i><span>ReplayGain Normalization</span><i>◆</i><span>Adaptive Tablet Layout</span><i>◆</i><span>Local-First Data</span><i>◆</i>
+      <span>Zero Accounts</span><i>◆</i><span>Deep Links &amp; QR Sharing</span><i>◆</i><span>Podcasts &amp; Music Videos</span><i>◆</i><span>Gapless Playback</span><i>◆</i><span>Party Mode</span><i>◆</i><span>Android Auto &amp; Home Widget</span><i>◆</i><span>Bedtime Fade</span><i>◆</i><span>ReplayGain Normalization</span><i>◆</i><span>Adaptive Tablet Layout</span><i>◆</i><span>Local-First Data</span><i>◆</i>
+    </div>
+  </div>
+
+  <!-- ── Bento Features Grid ────────────────────────────────────── -->
+  <section class="section" id="features">
+    <div class="container">
+      <p class="eyebrow mono">// 01 — Feature System</p>
+      <h2 class="section-title">Everything a music player should be.<br />Nothing it shouldn't.</h2>
+      <p class="section-sub">Carefully designed for effortless listening, high acoustic fidelity, and complete privacy.</p>
+
+      <div class="bento">
+
+        <!-- Interactive Line-Synced Lyrics with Dual-Tier Fallback -->
+        <article class="tile tile-lyrics">
+          <div class="tile-head">
+            <h3>Line-Synced Lyrics &amp; Dual Fallback</h3>
+            <p>Word-for-word synced lyrics powered by LRCLIB with an automated secondary fallback provider, offline caching, tap-to-seek sync, and manual editing to fix mismatched lines. Tap any line below to test seek:</p>
+          </div>
+          <div class="lyrics-interactive-box">
+            <div class="lyric-item active" data-time="0">The light bends through the prism</div>
+            <div class="lyric-item" data-time="14">Every color finds its wavelength</div>
+            <div class="lyric-item" data-time="32">High fidelity, direct to your soul</div>
+            <div class="lyric-item" data-time="54">No accounts, no limits, just music</div>
+          </div>
+        </article>
+
+        <!-- Interactive Equalizer -->
+        <article class="tile tile-eq">
+          <div class="tile-head">
+            <h3>Native Equalizer</h3>
+            <p>Hardware-accelerated sound shaping with custom presets, per-song EQ memory, and loudness normalization via ReplayGain. Select a preset or drag the frequency bands:</p>
+          </div>
+          <div class="eq-interactive-box">
+            <div class="eq-presets-row mono">
+              <span class="eq-pill" data-preset="normal">Flat</span>
+              <span class="eq-pill" data-preset="bass">Bass+</span>
+              <span class="eq-pill active" data-preset="rock">Rock</span>
+              <span class="eq-pill" data-preset="vocal">Vocal</span>
+              <span class="eq-pill" data-preset="electronic">Electro</span>
+            </div>
+            <div class="eq-sliders">
+              <div class="eq-col">
+                <div class="eq-bar-track"><div class="eq-bar-fill" style="height:75%"></div></div>
+                <span class="eq-freq mono">60Hz</span>
+              </div>
+              <div class="eq-col">
+                <div class="eq-bar-track"><div class="eq-bar-fill" style="height:60%"></div></div>
+                <span class="eq-freq mono">230Hz</span>
+              </div>
+              <div class="eq-col">
+                <div class="eq-bar-track"><div class="eq-bar-fill" style="height:40%"></div></div>
+                <span class="eq-freq mono">910Hz</span>
+              </div>
+              <div class="eq-col">
+                <div class="eq-bar-track"><div class="eq-bar-fill" style="height:68%"></div></div>
+                <span class="eq-freq mono">3.6k</span>
+              </div>
+              <div class="eq-col">
+                <div class="eq-bar-track"><div class="eq-bar-fill" style="height:85%"></div></div>
+                <span class="eq-freq mono">14k</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Infinite Radio from Search -->
+        <article class="tile tile-queue">
+          <div class="tile-head">
+            <h3>Infinite Radio from Search</h3>
+            <p>Pick any song from 350ms debounced search. Prism seeds playback with that track and automatically spins an endless radio station of style-matched recommendations — or launches one-tap Song Radio from anywhere.</p>
+          </div>
+          <div class="queue-demo-box">
+            <div class="q-card">
+              <div class="q-card-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg></div>
+              <div class="q-card-meta">
+                <b>Starboy</b>
+                <i>The Weeknd · Daft Punk</i>
+              </div>
+              <span class="q-card-tag seed mono">Seed Track</span>
+            </div>
+            <div class="q-card">
+              <div class="q-card-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/></svg></div>
+              <div class="q-card-meta">
+                <b>Midnight City</b>
+                <i>M83 · Recommended Radio</i>
+              </div>
+              <span class="q-card-tag rec mono">Auto-Queued</span>
+            </div>
+            <div class="q-card">
+              <div class="q-card-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/></svg></div>
+              <div class="q-card-meta">
+                <b>Instant Destiny</b>
+                <i>Tame Impala · Recommended Radio</i>
+              </div>
+              <span class="q-card-tag rec mono">Auto-Queued</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Smart Download Manager with Priority Queue & Storage Quota -->
+        <article class="tile tile-dl">
+          <div class="tile-head">
+            <h3>Smart Download Manager</h3>
+            <p>Priority-based download queue with a 3-worker concurrency pool, auto-downloading of your liked songs, storage quota awareness, and atomic .tmp verification before a file goes offline-ready.</p>
+          </div>
+          <div class="dl-interactive-stage">
+            <div class="dl-progress-ring">
+              <svg class="dl-ring-svg" width="100" height="100">
+                <circle class="dl-ring-bg" cx="50" cy="50" r="40" stroke-width="6" fill="none"/>
+                <circle class="dl-ring-fill" id="dlRingFill" cx="50" cy="50" r="40" stroke-width="6" fill="none" stroke-linecap="round"/>
+              </svg>
+              <div class="dl-ring-text mono" id="dlRingText">68%</div>
+            </div>
+            <button class="dl-btn-action mono" id="dlSimBtn" type="button">Simulate Download</button>
+          </div>
+        </article>
+
+        <!-- NEW: Interactive Deep Link Router (v0.2.85) -->
+        <article class="tile tile-deeplink">
+          <span class="tile-badge-new mono">New in 0.2.85</span>
+          <div class="tile-head">
+            <h3>Deep Links &amp; Universal Sharing</h3>
+            <p>Open any <code>prism://</code> or YouTube Music link and Prism routes it instantly to the right song, playlist, or search — or share music into Prism from any app. Try the router below:</p>
+          </div>
+          <div class="deeplink-demo-box">
+            <div class="dl-chips mono" role="group" aria-label="Example deep links">
+              <button class="dl-chip active" data-url="prism://song/5Y2UqL9aFQn.98271" type="button">prism://song/…</button>
+              <button class="dl-chip" data-url="https://music.youtube.com/watch?v=dQw4w9WgXcQ" type="button">music.youtube.com/watch?v=…</button>
+              <button class="dl-chip" data-url="https://music.youtube.com/playlist?list=PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI" type="button">/playlist?list=…</button>
+              <button class="dl-chip" data-url="https://music.youtube.com/search?q=interstellar" type="button">/search?q=…</button>
+            </div>
+            <div class="dl-url-row">
+              <input class="dl-url-input mono" id="deepLinkInput" type="text" spellcheck="false" autocomplete="off" value="prism://song/5Y2UqL9aFQn.98271" aria-label="Deep link URL to route" />
+              <button class="dl-btn-action mono" id="deepLinkBtn" type="button">Route Link →</button>
+            </div>
+            <div class="dl-parse-flow" id="deepLinkFlow" aria-live="polite">
+              <div class="dl-parse-step" id="dlStep1"><span class="dl-step-key mono">1 · Parse</span><b class="dl-step-val">Waiting for link…</b></div>
+              <span class="dl-parse-arrow" aria-hidden="true">→</span>
+              <div class="dl-parse-step" id="dlStep2"><span class="dl-step-key mono">2 · Resolve</span><b class="dl-step-val">—</b></div>
+              <span class="dl-parse-arrow" aria-hidden="true">→</span>
+              <div class="dl-parse-step" id="dlStep3"><span class="dl-step-key mono">3 · Play</span><b class="dl-step-val">—</b></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14-Day Listening Analytics -->
+        <article class="tile tile-stats">
+          <div class="tile-head">
+            <h3>Listening Analytics, Recaps &amp; Privacy</h3>
+            <p>Tracks your plays, unique artists, and daily history completely on your device in Hive — with a listening activity feed, weekly recap, and Year in Review. Cleared history preserves lifetime stats.</p>
+          </div>
+          <div class="stats-chart-wrap" aria-label="14-day play history chart">
+            <div class="stats-bar-col"><div class="stats-bar" style="height:45%" data-val="18"></div><span class="stats-label mono">1</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:60%" data-val="24"></div><span class="stats-label mono">2</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:35%" data-val="14"></div><span class="stats-label mono">3</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:80%" data-val="32"></div><span class="stats-label mono">4</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:55%" data-val="22"></div><span class="stats-label mono">5</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:90%" data-val="38"></div><span class="stats-label mono">6</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:70%" data-val="28"></div><span class="stats-label mono">7</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:40%" data-val="16"></div><span class="stats-label mono">8</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:85%" data-val="35"></div><span class="stats-label mono">9</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:65%" data-val="26"></div><span class="stats-label mono">10</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:95%" data-val="42"></div><span class="stats-label mono">11</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:75%" data-val="30"></div><span class="stats-label mono">12</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:85%" data-val="34"></div><span class="stats-label mono">13</span></div>
+            <div class="stats-bar-col"><div class="stats-bar" style="height:100%" data-val="46"></div><span class="stats-label mono">Today</span></div>
+          </div>
+        </article>
+
+        <!-- Mini Tiles (6-Card Architecture System) -->
+        <article class="tile tile-mini">
+          <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.6-9.5-9A5.5 5.5 0 0 1 12 6.1 5.5 5.5 0 0 1 21.5 12C19 16.4 12 21 12 21Z"/></svg></div>
+          <h3>Local-First Hive DB</h3>
+          <p>Likes, playlists, history, and local user profiles for shared devices stay strictly inside Hive on your phone with instant JSON export.</p>
+        </article>
+
+        <article class="tile tile-mini">
+          <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h3>Hardware Keystore</h3>
+          <p>Client credentials and access tokens are secured with Android Keymaster hardware encryption.</p>
+        </article>
+
+        <article class="tile tile-mini">
+          <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="11" r="2"/><path d="M8.5 14.5a5 5 0 1 1 7 0"/><path d="M5.6 17.4a9 9 0 1 1 12.8 0"/></svg></div>
+          <h3>Podcasts &amp; Music Videos</h3>
+          <p>Browse podcast shows, stream episodes via RSS, and toggle full music video playback with stream resolution control.</p>
+        </article>
+
+        <article class="tile tile-mini">
+          <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Party Mode &amp; Bedtime Fade</h3>
+          <p>Host a collaborative queue over your local network with a web controller, and drift off with bedtime-mode volume fading.</p>
+        </article>
+
+        <article class="tile tile-mini">
+          <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 11l1.5-4h9L18 11"/><rect x="4" y="11" width="16" height="5" rx="1.5"/><circle cx="8" cy="19" r="1.5"/><circle cx="16" cy="19" r="1.5"/></svg></div>
+          <h3>Android Auto &amp; Home Widget</h3>
+          <p>Drive with full Android Auto browse-tree playback, and control music from the artwork-rich home screen widget.</p>
+        </article>
+
+        <article class="tile tile-mini">
+          <div class="mini-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg></div>
+          <h3>Universal Playlist Import</h3>
+          <p>Import Spotify, YouTube, and Apple Music playlists with ISRC matching, plus QR-code playlist sharing between devices.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Interactive Device Showcase ────────────────────────────── -->
+  <section class="section section-alt" id="showcase">
+    <div class="container">
+      <p class="eyebrow mono">// 02 — Interactive Showcase</p>
+      <h2 class="section-title">See every surface in action</h2>
+      <p class="section-sub">Experience the refined Material 3 design, docked navigation, and high-contrast typography across all key surfaces.</p>
+
+      <div class="showcase-split">
+        <!-- Left: Interactive Feature Story Cards -->
+        <div class="showcase-cards" role="tablist" aria-label="App Surfaces">
+          <button class="sc-card active" data-screen="home" type="button" role="tab" aria-selected="true" aria-haspopup="dialog">
+            <div class="sc-header">
+              <span class="sc-badge mono">M3 Navigation</span>
+              <span class="sc-key mono">01</span>
+            </div>
+            <h3>Home Tab &amp; Docked Bar</h3>
+            <p>Compact editorial hero, deduplicated Continue Listening rails, and reserved bottom clearance with persistent playback controls.</p>
+          </button>
+
+          <button class="sc-card" data-screen="player" type="button" role="tab" aria-selected="false" aria-haspopup="dialog">
+            <div class="sc-header">
+              <span class="sc-badge mono">320 kbps · LRCLIB</span>
+              <span class="sc-key mono">02</span>
+            </div>
+            <h3>Now Playing &amp; Synced Lyrics</h3>
+            <p>Live OPUS/AAC streaming rate badge, line-synced karaoke lyrics with tap-to-seek, gapless queue preloading, and dynamic album palette tinting.</p>
+          </button>
+
+          <button class="sc-card" data-screen="search" type="button" role="tab" aria-selected="false" aria-haspopup="dialog">
+            <div class="sc-header">
+              <span class="sc-badge mono">Algorithmic Radio</span>
+              <span class="sc-key mono">03</span>
+            </div>
+            <h3>Search &amp; Infinite Radio</h3>
+            <p>Tap any searched song to start playback and automatically seed an infinite queue of style-matched recommendations.</p>
+          </button>
+
+          <button class="sc-card" data-screen="charts" type="button" role="tab" aria-selected="false" aria-haspopup="dialog">
+            <div class="sc-header">
+              <span class="sc-badge mono">Billboard &amp; YouTube</span>
+              <span class="sc-key mono">04</span>
+            </div>
+            <h3>Verified Charts &amp; Moods</h3>
+            <p>Global YouTube Top Music, TikTok Trends, country chip filtering with one-tap &quot;Play All&quot; queueing, plus a genre &amp; mood browsing hub with curated playlists.</p>
+          </button>
+
+          <button class="sc-card" data-screen="stats" type="button" role="tab" aria-selected="false" aria-haspopup="dialog">
+            <div class="sc-header">
+              <span class="sc-badge mono">Zero Telemetry</span>
+              <span class="sc-key mono">05</span>
+            </div>
+            <h3>Listening Stats &amp; History</h3>
+            <p>14-day listening trend analytics computed 100% on-device in Hive with zero third-party telemetry or cloud tracking.</p>
+          </button>
+        </div>
+
+        <!-- Right: Sleek Glowing Device Mockup Stage -->
+        <div class="showcase-stage-wrap">
+          <div class="showcase-aura" id="showcaseAura" data-glow="home"></div>
+          <div class="showcase-device-shell" id="showcaseDeviceShell" tabindex="0" role="button" aria-label="Click to expand high-res screenshot" aria-haspopup="dialog">
+            <img class="showcase-img" id="showcaseImg" src="assets/framed-home.png" alt="Prism Music Home Screen" width="680" height="1452" loading="lazy" decoding="async" />
+            <div class="showcase-zoom-hint mono">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+              Click to expand
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Multi-Source Fallback Simulator ────────────────────────── -->
+  <section class="section" id="how">
+    <div class="container">
+      <p class="eyebrow mono">// 03 — Audio Reliability</p>
+      <h2 class="section-title">How playback stays alive</h2>
+      <p class="section-sub">Prism Music layers a multi-client API fallback chain on top of a four-tier stream-source cascade. Provider downtime, rate limits, and geo-restrictions are detected and routed around automatically — in milliseconds, without interrupting your music.</p>
+
+      <div class="pipeline-card">
+        <div class="pipeline-flow">
+          <div class="pipe-step active" id="stepJio">1. JioSaavn (320 kbps)</div>
+          <span class="pipe-arrow-icon">→</span>
+          <div class="pipe-step" id="stepYt">2. YouTube Multi-Client API</div>
+          <span class="pipe-arrow-icon">→</span>
+          <div class="pipe-step" id="stepPipe">3. Piped Mirrors</div>
+          <span class="pipe-arrow-icon">→</span>
+          <div class="pipe-step">4. Invidious Mirrors</div>
+        </div>
+        <div class="pipeline-sim-actions">
+          <div class="sim-log-text" id="simLog">[Ready] PlaybackReliabilityService active. Multi-client resolver standing by.</div>
+          <button class="btn btn-ghost btn-sm mono" id="simFailoverBtn" type="button">Simulate Network Failover</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Feature Comparison ─────────────────────────────────────── -->
+  <section class="section section-alt" id="comparison">
+    <div class="container">
+      <p class="eyebrow mono">// 04 — Honest Comparison</p>
+      <div class="compare-hint mono">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 16l-4-4m0 0l4-4m-4 4h18M17 8l4 4m0 0l-4 4"/></svg>
+        Swipe table horizontally to compare
+      </div>
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Feature</th>
+              <th scope="col" class="col-highlight">Prism Music</th>
+              <th scope="col">Spotify Free</th>
+              <th scope="col">YouTube Music Free</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Account Requirement</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Never Required
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Mandatory
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Mandatory
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Advertisements</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Zero Ads, Ever
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Audio &amp; Banner Ads
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Video Ads
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Offline Downloads</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Free &amp; On-Device
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Paywalled
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Paywalled
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Download Concurrency Pool</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Max 3 Active Workers
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Paywalled
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Paywalled
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Line-Synced Lyrics</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Dual-Tier (LRCLIB + Fallback)
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Monthly Limits
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Unsynced Basic
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Audio Resolution &amp; EQ</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Up to 320 kbps + Native EQ
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Restricted to 160 kbps
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Restricted to 128 kbps
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Adaptive Tablet Layout</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Split Dual-Pane Player
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Basic Single View
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Basic Single View
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Credential Security</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Hardware Keymaster Keystore
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Proprietary Cloud
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Proprietary Cloud
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Podcasts &amp; Music Videos</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Built-In · Ad-Free
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Podcasts Only
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  With Ads
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Gapless Playback</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Yes · Queue Preloading
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Yes
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Premium Only
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Party Queue &amp; Deep Links</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  Local-Network Party + prism:// Links
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Jam Is Premium-Only
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Not Available
+                </span>
+              </td>
+            </tr>
+            <tr>
+              <td>Source Code &amp; Privacy</td>
+              <td class="col-highlight">
+                <span class="cell-pill good">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>
+                  MIT Open Source · 0 Tracking
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Closed · Telemetry
+                </span>
+              </td>
+              <td>
+                <span class="cell-pill bad">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  Closed · Telemetry
+                </span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Download Section ───────────────────────────────────────── -->
+  <section class="section" id="download">
+    <div class="container">
+      <p class="eyebrow mono">// 05 — Verified Artifact Downloads</p>
+      <h2 class="section-title" style="text-align:center;">Get Prism Music for Android</h2>
+      <p class="section-sub" style="text-align:center; margin-inline:auto;">
+        Cryptographically signed releases with verifiable SHA-256 checksums, SBOM, and automated GitHub Actions build provenance attestations.
+      </p>
+
+      <!-- Architecture Filter Pills -->
+      <div class="arch-filter-bar mono" role="tablist" aria-label="Target Architecture">
+        <button class="arch-pill active" data-arch="all" type="button" role="tab" aria-selected="true">All Artifacts</button>
+        <button class="arch-pill" data-arch="arm64" type="button" role="tab" aria-selected="false">Phone &amp; Tablet (ARM64)</button>
+        <button class="arch-pill" data-arch="desktop" type="button" role="tab" aria-selected="false">Desktop (Win / Linux)</button>
+        <button class="arch-pill" data-arch="x86_64" type="button" role="tab" aria-selected="false">Emulator &amp; PC (x86_64)</button>
+        <button class="arch-pill" data-arch="source" type="button" role="tab" aria-selected="false">Build from Source</button>
+      </div>
+
+      <!-- Verified Artifact Cards Grid -->
+      <div class="artifact-grid" id="artifactGrid">
+        <!-- Card 1: ARM64-v8a -->
+        <div class="artifact-card" data-arch-item="arm64">
+          <div class="art-badge-row">
+            <span class="art-badge rec mono">Recommended</span>
+            <span class="art-arch mono">ARM64-v8a</span>
+          </div>
+          <h3 class="art-title">Modern Android Phones</h3>
+          <p class="art-desc">Optimal 64-bit build for Android 7.0+. Highest battery efficiency and performance on Google Pixel, Samsung Galaxy, OnePlus, Xiaomi, and modern devices.</p>
+          <div class="art-meta mono">
+            <span class="art-size" id="sizeArm64">~44 MB</span>
+            <span class="art-tag" id="tagArm64">Latest Release</span>
+          </div>
+          <a class="btn btn-primary btn-block" id="btnDlArm64" data-download-link href="https://github.com/Jeswanth-009/Prism-Music/releases/latest">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+            Download ARM64 APK
+          </a>
+          <a class="btn btn-ghost btn-block" href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/Jeswanth-009/Prism-Music" target="_blank" rel="noopener noreferrer" style="margin-top:8px;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Add to Obtainium (Android)
+          </a>
+          <p class="mono" style="font-size:11px; opacity:0.7; text-align:center; margin-top:4px; margin-bottom:0;">Open on Android phone with Obtainium, or paste repo URL into app</p>
+          <details class="art-verify-drawer">
+            <summary class="mono">Verify SHA-256 &amp; Integrity ↓</summary>
+            <div class="art-verify-box mono">
+              <div class="verify-field">
+                <span class="v-label">SHA-256 Hash:</span>
+                <div class="v-copy-row">
+                  <code class="v-hash" id="hashArm64">Fetching verified checksum...</code>
+                  <button class="v-copy-btn" data-copy-target="hashArm64" type="button" title="Copy Hash">Copy</button>
+                </div>
+              </div>
+              <div class="verify-field">
+                <span class="v-label">Verify in Terminal:</span>
+                <div class="v-copy-row">
+                  <code class="v-cmd" id="cmdArm64">certutil -hashfile app-release.apk SHA256</code>
+                  <button class="v-copy-btn" data-copy-target="cmdArm64" type="button" title="Copy Command">Copy</button>
+                </div>
+              </div>
+              <div class="v-cert-badge">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Signed by GitHub Actions Attestation
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Card 2: x86_64 Emulator -->
+        <div class="artifact-card" data-arch-item="x86_64">
+          <div class="art-badge-row">
+            <span class="art-badge emu mono">Emulator Optimized</span>
+            <span class="art-arch mono">x86_64</span>
+          </div>
+          <h3 class="art-title">Android Emulator &amp; PC</h3>
+          <p class="art-desc">Native Intel/AMD 64-bit APK. Designed specifically for Android Studio Virtual Devices (AVD), ChromeOS, WSA, Genymotion, and Linux Waydroid.</p>
+          <div class="art-meta mono">
+            <span class="art-size" id="sizeX86">~26 MB</span>
+            <span class="art-tag" id="tagX86">AVD Ready</span>
+          </div>
+          <a class="btn btn-ghost btn-block" id="btnDlX86" href="https://github.com/Jeswanth-009/Prism-Music/releases">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+            Download x86_64 APK
+          </a>
+          <details class="art-verify-drawer">
+            <summary class="mono">Verify SHA-256 &amp; Integrity ↓</summary>
+            <div class="art-verify-box mono">
+              <div class="verify-field">
+                <span class="v-label">SHA-256 Hash:</span>
+                <div class="v-copy-row">
+                  <code class="v-hash" id="hashX86">Fetching verified checksum...</code>
+                  <button class="v-copy-btn" data-copy-target="hashX86" type="button" title="Copy Hash">Copy</button>
+                </div>
+              </div>
+              <div class="verify-field">
+                <span class="v-label">Verify in Terminal:</span>
+                <div class="v-copy-row">
+                  <code class="v-cmd" id="cmdX86">certutil -hashfile prism-music-x86_64-emulator-release.apk SHA256</code>
+                  <button class="v-copy-btn" data-copy-target="cmdX86" type="button" title="Copy Command">Copy</button>
+                </div>
+              </div>
+              <div class="v-cert-badge">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Signed by GitHub Actions Attestation
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Card 3: Build from Source -->
+        <div class="artifact-card" data-arch-item="source">
+          <div class="art-badge-row">
+            <span class="art-badge leg mono">For Developers</span>
+            <span class="art-arch mono">Flutter Source</span>
+          </div>
+          <h3 class="art-title">Build from Source</h3>
+          <p class="art-desc">Fully auditable MIT-licensed source. Build your own APK with the Flutter SDK — no trackers, no obfuscation, exactly what the CI pipeline builds for every release.</p>
+          <div class="art-meta mono">
+            <span class="art-size" id="sizeSource">Flutter 3.x</span>
+            <span class="art-tag" id="tagSource">Android 7.0+</span>
+          </div>
+          <a class="btn btn-ghost btn-block" id="btnDlSource" href="https://github.com/Jeswanth-009/Prism-Music/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+            Build Guide on GitHub
+          </a>
+          <details class="art-verify-drawer">
+            <summary class="mono">Build Commands ↓</summary>
+            <div class="art-verify-box mono">
+              <div class="verify-field">
+                <span class="v-label">Clone the repository:</span>
+                <div class="v-copy-row">
+                  <code class="v-cmd" id="cmdClone">git clone https://github.com/Jeswanth-009/Prism-Music.git</code>
+                  <button class="v-copy-btn" data-copy-target="cmdClone" type="button" title="Copy Command">Copy</button>
+                </div>
+              </div>
+              <div class="verify-field">
+                <span class="v-label">Build a release APK:</span>
+                <div class="v-copy-row">
+                  <code class="v-cmd" id="cmdBuild">flutter build apk --release</code>
+                  <button class="v-copy-btn" data-copy-target="cmdBuild" type="button" title="Copy Command">Copy</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Card 4: Universal App Bundle -->
+        <div class="artifact-card" data-arch-item="arm64">
+          <div class="art-badge-row">
+            <span class="art-badge mono">Multi-Arch</span>
+            <span class="art-arch mono">.AAB Bundle</span>
+          </div>
+          <h3 class="art-title">Universal App Bundle</h3>
+          <p class="art-desc">Contains all CPU architectures and resource splits in a single signed package for audit and bundletool sideloading.</p>
+          <div class="art-meta mono">
+            <span class="art-size" id="sizeAab">~50 MB</span>
+            <span class="art-tag" id="tagAab">Universal</span>
+          </div>
+          <a class="btn btn-ghost btn-block" id="btnDlAab" href="https://github.com/Jeswanth-009/Prism-Music/releases">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+            Download App Bundle
+          </a>
+          <details class="art-verify-drawer">
+            <summary class="mono">Verify SHA-256 &amp; Integrity ↓</summary>
+            <div class="art-verify-box mono">
+              <div class="verify-field">
+                <span class="v-label">SHA-256 Hash:</span>
+                <div class="v-copy-row">
+                  <code class="v-hash" id="hashAab">Available in release assets</code>
+                  <button class="v-copy-btn" data-copy-target="hashAab" type="button" title="Copy Hash">Copy</button>
+                </div>
+              </div>
+              <div class="verify-field">
+                <span class="v-label">Verify in Terminal:</span>
+                <div class="v-copy-row">
+                  <code class="v-cmd" id="cmdAab">certutil -hashfile prism-music-release.aab SHA256</code>
+                  <button class="v-copy-btn" data-copy-target="cmdAab" type="button" title="Copy Command">Copy</button>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- Card 5: Windows Desktop -->
+        <div class="artifact-card" data-arch-item="desktop">
+          <div class="art-badge-row">
+            <span class="art-badge mono">Desktop Native</span>
+            <span class="art-arch mono">Windows x64</span>
+          </div>
+          <h3 class="art-title">Windows Desktop (64-bit)</h3>
+          <p class="art-desc">Native Windows x64 desktop binary. Standalone portable archive with hardware-accelerated UI, system media control integration, and lossless streaming.</p>
+          <div class="art-meta mono">
+            <span class="art-size">~15 MB</span>
+            <span class="art-tag">Windows 10/11</span>
+          </div>
+          <a class="btn btn-ghost btn-block" href="https://github.com/Jeswanth-009/Prism-Music/releases/latest">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+            Download Windows ZIP
+          </a>
+        </div>
+
+        <!-- Card 6: Linux Desktop -->
+        <div class="artifact-card" data-arch-item="desktop">
+          <div class="art-badge-row">
+            <span class="art-badge mono">Desktop Native</span>
+            <span class="art-arch mono">Linux x64</span>
+          </div>
+          <h3 class="art-title">Linux Desktop (64-bit)</h3>
+          <p class="art-desc">Native Linux GTK bundle compiled for Ubuntu, Debian, Fedora, and Arch. Native PulseAudio/ALSA streaming with MPRIS lock-screen controls.</p>
+          <div class="art-meta mono">
+            <span class="art-size">~16 MB</span>
+            <span class="art-tag">Linux x64</span>
+          </div>
+          <a class="btn btn-ghost btn-block" href="https://github.com/Jeswanth-009/Prism-Music/releases/latest">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg>
+            Download Linux TAR.GZ
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Verify Command Bar -->
+      <div class="quick-verify-bar">
+        <div class="qv-header mono">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Quick SHA-256 Verification One-Liner:
+        </div>
+        <div class="qv-content mono">
+          <code id="quickVerifyCmd">certutil -hashfile app-release.apk SHA256</code>
+          <button class="btn btn-ghost btn-sm" id="btnCopyQuickVerify" type="button">Copy Command</button>
+        </div>
+        <div class="qv-footer mono">
+          <a href="https://github.com/Jeswanth-009/Prism-Music/releases" target="_blank" rel="noopener">Browse All Checksum Files (.sha256) &amp; SBOM on GitHub →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Built in the Open & Recent Releases ─────────────────────── -->
+  <section class="section section-alt" id="open-source">
+    <div class="container">
+      <p class="eyebrow mono">// 06 — Built in the Open</p>
+      <h2 class="section-title">Transparent development. Continuous releases.</h2>
+      <p class="section-sub">
+        Every release is built automatically from public GitHub Actions CI. Zero telemetry, zero closed-source binaries, and full auditability.
+      </p>
+
+      <div class="oss-grid">
+        <div class="oss-stats">
+          <a class="oss-stat" href="https://github.com/Jeswanth-009/Prism-Music/stargazers" target="_blank" rel="noopener">
+            <span class="oss-num" id="ossStars">—</span>
+            <span class="oss-key mono">GitHub stars</span>
+          </a>
+          <a class="oss-stat" href="https://github.com/Jeswanth-009/Prism-Music/releases" target="_blank" rel="noopener">
+            <span class="oss-num" id="ossReleases">—</span>
+            <span class="oss-key mono">releases shipped</span>
+          </a>
+          <a class="oss-stat" href="https://github.com/Jeswanth-009/Prism-Music/releases" target="_blank" rel="noopener">
+            <span class="oss-num" id="ossDownloads">—</span>
+            <span class="oss-key mono">APK downloads</span>
+          </a>
+        </div>
+
+        <div class="changelog-feed">
+          <h3>Latest releases &amp; notes</h3>
+          <ol class="feed" id="feedList">
+            <li>
+              <span class="f-ver mono">v0.2.85</span>
+              <span class="f-msg">Deep linking for prism and YouTube Music URLs with automatic song routing</span>
+              <span class="f-date mono">Nov 9</span>
+            </li>
+            <li>
+              <span class="f-ver mono">v0.2.84</span>
+              <span class="f-msg">Optimized tab lifecycle in IndexedStack and eliminated excessive PlayerPage rebuilds</span>
+              <span class="f-date mono">Nov 9</span>
+            </li>
+            <li>
+              <span class="f-ver mono">v0.2.83</span>
+              <span class="f-msg">Gapless playback and preloading for YouTube queue sources</span>
+              <span class="f-date mono">Nov 9</span>
+            </li>
+            <li>
+              <span class="f-ver mono">v0.2.82</span>
+              <span class="f-msg">Podcast discovery, RSS feed parsing, and episode streaming</span>
+              <span class="f-date mono">Nov 8</span>
+            </li>
+            <li>
+              <span class="f-ver mono">v0.2.81</span>
+              <span class="f-msg">Bedtime mode, loudness normalization, party mode, and listening recaps</span>
+              <span class="f-date mono">Nov 5</span>
+            </li>
+            <li>
+              <span class="f-ver mono">v0.2.80</span>
+              <span class="f-msg">Apple Music import, QR playlist sharing, Android home widget, and tablet layouts</span>
+              <span class="f-date mono">Nov 4</span>
+            </li>
+          </ol>
+          <a class="feed-more" href="https://github.com/Jeswanth-009/Prism-Music/blob/main/CHANGELOG.md" target="_blank" rel="noopener">Full changelog →</a>
+        </div>
+      </div>
+
+      <div class="oss-cta">
+        <a class="btn btn-primary" href="https://github.com/Jeswanth-009/Prism-Music" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+          Star on GitHub
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Jeswanth-009/Prism-Music/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribute</a>
+        <a class="btn btn-ghost" href="https://github.com/Jeswanth-009/Prism-Music/issues" target="_blank" rel="noopener">Report an issue</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FAQ Section ────────────────────────────────────────────── -->
+  <section class="section" id="faq">
+    <div class="container">
+      <p class="eyebrow mono">// 07 — Frequently Asked Questions</p>
+      <h2 class="section-title">Common Questions</h2>
+
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary><span class="mono faq-num">01</span> Why is Prism Music distributed via APK instead of the Play Store?</summary>
+          <p>Prism Music streams directly from public music catalogs and provides built-in offline downloads without account lock-in. Sideloading allows the app to remain completely free, ad-free, and independent of proprietary store restrictions.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">02</span> Is it truly free? Is there any subscription or catch?</summary>
+          <p>It is 100% free and open source under the MIT License. There are no subscriptions, in-app purchases, advertisements, or tracking SDKs.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">03</span> How does the infinite radio recommendation work?</summary>
+          <p>When you search for and tap any song, Prism Music starts playback of that seed song and immediately queries the algorithmic recommendation feed, automatically queueing new tracks that match its style.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">04</span> Where are my downloads and playlists saved?</summary>
+          <p>All downloaded songs, playlists, and listening statistics are stored locally on your device in app-private storage. You can also export portable JSON backups from the Settings menu at any time.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">05</span> Can I import my playlists from Spotify or YouTube?</summary>
+          <p>Yes. Simply copy your public Spotify or YouTube playlist URL, navigate to Library → Import, and Prism Music will automatically resolve the tracks and save them to your device with automated exponential backoff and 429 rate-limit protection.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">06</span> How does the dual-tier lyrics engine work offline?</summary>
+          <p>Prism Music queries LRCLIB for line-synced lyrics first, falling back smoothly to a secondary provider if not found. Once loaded, lyrics are cached locally on your device so you can sing along without an active network connection.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">07</span> Why is download concurrency capped at 3 tracks?</summary>
+          <p>Prism Music uses an intelligent worker pool that caps concurrent active downloads at 3 songs while queueing any remaining requests. This prevents mobile network saturation, avoids socket exhaustion, and guarantees smooth background audio playback while downloading.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">08</span> Can I open music links from other apps in Prism?</summary>
+          <p>Yes. Prism Music handles <code>prism://</code> deep links and YouTube Music song, playlist, and search URLs natively — tapping a link routes you straight to the right song or playlist with automatic playback. You can also use your system's share sheet to send any music link into Prism from any app.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">09</span> Does Prism Music support podcasts and music videos?</summary>
+          <p>Yes. The built-in podcast hub discovers shows, parses RSS feeds, and streams episodes like music. On the player, songs with an available video stream show a one-tap video toggle with selectable stream resolution.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">10</span> How do Party Mode and local user profiles work?</summary>
+          <p>Party Mode hosts a collaborative playback queue on your local network — anyone on the same Wi-Fi can add songs and control playback from a browser, no account needed. Local user profiles let a shared device keep separate likes, playlists, and history per person, all stored on-device.</p>
+        </details>
+        <details class="faq">
+          <summary><span class="mono faq-num">11</span> What happens when a crash occurs — is anything sent home?</summary>
+          <p>Crash diagnostics are written to a local log file on your device first, and nothing leaves your phone unless you explicitly opt in by configuring a Sentry DSN in Settings. There is no bundled analytics SDK and no default telemetry.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img class="themable" src="assets/logo-dark.png" alt="" width="30" height="30" />
+        <span>Prism Music</span>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#features">Features</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#download">Download</a>
+        <a href="#open-source">Releases</a>
+        <a href="https://github.com/Jeswanth-009/Prism-Music/blob/main/PRIVACY.md" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://github.com/Jeswanth-009/Prism-Music" target="_blank" rel="noopener">GitHub Repository</a>
+      </nav>
+      <p class="footer-note mono">
+        Licensed under the MIT License. An independent open-source project, not affiliated with Google, YouTube, or JioSaavn.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ── Full-Screen Screenshot Lightbox ────────────────────────── -->
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot viewer">
+    <div class="lb-stage">
+      <img id="lbImg" src="assets/framed-home.png" alt="Full screen preview" />
+      <div class="lb-meta">
+        <h4 id="lbTitle">Home Screen &amp; Docked Navigation</h4>
+        <p class="lb-cap mono" id="lbCap">Reserved bottom clearance with instant tab switching and persistent mini player.</p>
+      </div>
+    </div>
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="Close viewer">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous screenshot">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="Next screenshot">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>

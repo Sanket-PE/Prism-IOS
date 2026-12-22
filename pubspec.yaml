@@ -1,0 +1,125 @@
+name: prism_music
+description: "Prism Music - A privacy-first, high-fidelity music streaming app with no login required."
+publish_to: 'none'
+
+version: 1.1.20+168
+
+environment:
+  sdk: ^3.9.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # UI & Icons
+  cupertino_icons: ^1.0.8
+  cached_network_image: ^3.3.1
+  flutter_cache_manager: ^3.3.1
+  
+  # State Management - BLoC
+  flutter_bloc: ^9.0.0
+  bloc: ^9.0.0
+  equatable: ^3.0.0
+  rxdart: ^0.28.0
+  
+  # Audio Player & Background Service
+  just_audio: ^0.10.6
+  audio_service: ^0.18.13
+  video_player: ^2.11.1
+  
+  # YouTube & Music Sources
+  youtube_explode_dart: ^3.1.0
+  dart_ytmusic_api: ^1.3.7
+  
+  # Network & HTTP
+  dio: ^5.7.0
+  connectivity_plus: ^7.3.1
+  http: ^1.2.2
+  logging: ^1.2.0
+  crypto: ^3.0.5
+  xml: ^6.6.1
+  pointycastle: ^4.0.0
+  
+  # Local Database - Hive for key-value, SQLite for queries
+  hive_flutter: ^1.1.0
+  hive: ^2.2.3
+  
+  # Dependency Injection
+  get_it: ^9.2.1
+  
+  # Utils
+  collection: ^1.19.1
+  intl: ^0.20.2
+  path_provider: ^2.1.4
+  permission_handler: ^13.0.1
+  share_plus: ^13.3.0
+  qr_flutter: ^4.1.0
+  url_launcher: ^6.3.1
+  package_info_plus: ^10.2.1
+  device_info_plus: ^13.2.0
+  
+  # Lyrics
+  scrollable_positioned_list: ^0.3.8
+  
+  # Downloads & File Management
+  path: ^1.9.0
+  
+  # Functional Programming
+  fpdart: ^1.2.0
+  
+  audio_session: ^0.2.4
+  flutter_secure_storage: ^11.2.0
+  just_audio_media_kit: ^2.1.0
+  smtc_windows: ^1.1.0
+  audio_service_mpris: ^1.0.0-beta.4
+  media_kit_libs_windows_audio: ^1.0.9
+  media_kit_libs_linux: ^1.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  
+  bloc_test: ^10.0.0
+  mocktail: ^1.0.4
+  flutter_launcher_icons: ^0.14.4
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+
+# Flutter Launcher Icons Configuration
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/dark.png"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/icon/dark.png"
+
+dependency_overrides:
+  # Pinned to <14.0.0 because permission_handler_android 14+ requires Android Gradle Plugin (AGP) 9.0+,
+  # while Prism Music currently targets AGP 8.9.1 / Gradle 8.14.
+  permission_handler_android: <14.0.0
