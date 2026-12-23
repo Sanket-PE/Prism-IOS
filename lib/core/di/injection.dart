@@ -19,6 +19,7 @@ import '../../presentation/blocs/search/search_bloc.dart';
 import '../../presentation/blocs/library/library_bloc.dart';
 import '../../presentation/blocs/theme/theme_bloc.dart';
 import '../providers/innertube/innertube_stream_resolver.dart';
+import '../providers/resolver_order.dart';
 import '../providers/stream_resolvers.dart';
 import '../services/audio_player_service.dart';
 import '../services/youtube_audio_source.dart';
@@ -189,7 +190,7 @@ Future<void> initializeDependencies() async {
       getIt<YouTubeMusicDataSource>(),
       getIt<StreamCacheService>(),
       jioSaavn: getIt<JioSaavnDataSource>(),
-      resolvers: [
+      resolvers: youtubeFirst([
         JioSaavnAudioStreamResolver(
           dataSource: getIt<JioSaavnDataSource>(),
         ),
@@ -203,7 +204,7 @@ Future<void> initializeDependencies() async {
         InvidiousAudioStreamResolver(
           healthService: getIt<InstanceHealthService>(),
         ),
-      ],
+      ]),
       reliability: getIt<PlaybackReliabilityService>(),
       healthService: getIt<InstanceHealthService>(),
     ),

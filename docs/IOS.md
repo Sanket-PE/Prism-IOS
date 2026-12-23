@@ -24,6 +24,7 @@ The rules live in `lib/core/utils/ios_support.dart`.
 
 | Area | On iOS |
 |---|---|
+| Music source | YouTube first, then JioSaavn, then public relays. Set for all platforms in `lib/core/providers/resolver_order.dart`. |
 | Audio format | AAC only. The iOS player cannot open WebM/Opus. |
 | Downloads | Stored in the app's folder, visible in the Files app. Saved paths are repaired when iOS moves the app after an update. |
 | Local proxy | Plain HTTP is allowed only on the device itself and the local network, because `just_audio` streams through `127.0.0.1`. Internet traffic must still use HTTPS. |

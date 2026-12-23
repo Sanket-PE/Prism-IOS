@@ -30,6 +30,9 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze --no-pub --no-fatal-infos
       - run: flutter test
+      - name: Look up real songs (warning only)
+        continue-on-error: true
+        run: flutter test tool/live_sources_test.dart
 
   build:
     name: Build unsigned IPA
