@@ -8,6 +8,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hive/hive.dart';
 import 'package:prism_music/core/providers/audio_stream_resolver.dart';
 import 'package:prism_music/core/providers/innertube/innertube_stream_resolver.dart';
 import 'package:prism_music/core/providers/stream_resolvers.dart';
@@ -46,6 +47,13 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   HttpOverrides.global = null;
   IosSupport.debugIsIosOverride = true;
+  // The InnerTube lookup remembers which client worked last.
+  final storage = Directory.systemTemp.createTempSync('live_sources');
+  Hive.init(storage.path);
+  tearDownAll(() async {
+    await Hive.close();
+    storage.deleteSync(recursive: true);
+  });
 
   final songs = [
     _song('BddP6PYo2gs', 'Kesariya', 'Arijit Singh', 172),
